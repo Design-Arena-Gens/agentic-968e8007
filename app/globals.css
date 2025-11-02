@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1220; /* deep navy */
+  --card: #0f172a;
+  --muted: #101828;
+  --text: #f8fafc;
+  --text-muted: #94a3b8;
+  --brand: #3477ff;
+}
+
+html, body, #__next {
+  height: 100%;
+}
+
+body {
+  @apply bg-[var(--bg)] text-[var(--text)] antialiased;
+}
+
+/* Smooth scroll & focus */
+html {
+  scroll-behavior: smooth;
+}
+
+*:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Reusable utilities */
+.card {
+  @apply bg-[var(--card)] shadow-card rounded-md; /* 10px from theme */
+}
+.btn {
+  @apply inline-flex items-center justify-center rounded-md px-4 py-2 font-medium transition duration-200;
+}
+.btn-primary {
+  @apply bg-brand-500 hover:bg-brand-600 text-white shadow;
+}
+.btn-ghost {
+  @apply hover:bg-white/5 text-[var(--text)];
+}
+
+.separator {
+  @apply h-px bg-white/10 w-full;
+}
